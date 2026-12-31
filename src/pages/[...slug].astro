@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import PostLayout from '../layouts/PostLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({
+    // With build.format = 'file', this emits dist/<legacySlug>.html
+    // matching Jekyll's exact URLs (e.g., /management/2020/11/01/remote-one-on-ones.html).
+    params: { slug: post.data.legacySlug ?? post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<PostLayout
+  title={post.data.title}
+  pubDate={post.data.pubDate}
+  description={post.data.description}
+  categories={post.data.categories}
+>
+  <Content />
+</PostLayout>

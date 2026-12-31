@@ -1,8 +1,10 @@
 ---
-layout: post
-title:  "Transitioning Servo to Travis CI"
-date:   2014-06-11 17:00:00
-categories: servo travis
+title: Transitioning Servo to Travis CI
+pubDate: '2014-06-11'
+categories:
+- servo
+- travis
+legacySlug: servo/travis/2014/06/11/servo-travisci
 ---
 
 [Servo](http://github.com/mozilla/servo) is a new web browser engine being built at Mozilla Research, focused on memory safety and taking advantage of modern mobile and parallel hardware. We use the new systems programming language, [Rust](http://www.rust-lang.org/), to help us achieve these goals. But, using a self-hosting compiler under very active development brings its own issues. On my powerful laptop, a parallelized from-scratch Servo build takes around 44 minutes, 40 minutes of which are totally unrelated to Servo - building the [LLVM](http://llvm.org) compiler infrastructure, building Rust a first time and then building Rust a second time with the most recent version of Rust. For contributors without a $3500 MacBook Pro, it can take several times as long, and even with one, the machine is totally unresponsive while performing that build.

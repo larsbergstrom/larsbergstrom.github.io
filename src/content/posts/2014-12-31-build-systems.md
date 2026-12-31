@@ -1,8 +1,11 @@
 ---
-layout: post
-title:  "Tales from Build Systems"
-date:   2014-12-30 17:00:00
-categories: servo visualstudio microsoft
+title: Tales from Build Systems
+pubDate: '2014-12-30'
+categories:
+- servo
+- visualstudio
+- microsoft
+legacySlug: servo/visualstudio/microsoft/2014/12/30/build-systems
 ---
 
 Inspired by the post on the [Mozilla Build System](http://glandium.org/blog/?p=3318), especially the goals for its updates, I was motivated to pass along some stories and lessons from a similar conversion that I led within Developer Division. When I first joined the Visual Studio Environment team, it took *three days* to build Visual Studio - build Visual C++, drop some binaries in special places to build Visual Studio, drop some binaries in another special place, build the .NET Framework (nee COMPLUS), drop those binaries back in a third special place, and then rebuild Visual Studio a final time. And that's assuming that there were no breaking changes, you didn't want to self-host (use a just-built either C++ or C# compiler to rebuild the C++ or C# code), etc. It was insanity, and the developers who sorted out bustage (via the "vscomluv" e-mail alias) were truly people of great patience.

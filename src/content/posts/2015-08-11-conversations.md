@@ -1,8 +1,9 @@
 ---
-layout: post
-title:  "Conversations with your manager"
-date:   2015-08-11 12:00:00
-categories: servo 
+title: Conversations with your manager
+pubDate: '2015-08-11'
+categories:
+- servo
+legacySlug: servo/2015/08/11/conversations
 ---
 
 Attrition rates between 5--10% are not unusual in the tech sector. Indeed, anything outside them would be cause for introspection (are we firing good people? are we letting bad people stay?). But watching the often awkward departures from Mozilla has reminded me that there is a key conversation that many individual contributors fail to have with their managers, leading to confusion and disappointment. This conversation is: what is success?

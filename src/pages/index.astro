@@ -1,0 +1,188 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  CAREER,
+  EDUCATION,
+  FEATURED,
+  NOW_ITEMS,
+  SHORT_BIOS,
+  SITE,
+} from '../data/profile';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const recentPosts = posts.slice(0, 5);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+
+const postHref = (post: (typeof posts)[number]) =>
+  `/${post.data.legacySlug ?? post.id}.html`;
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>VP, Software &middot; Physical AI Business Unit &middot; Arm</span>
+      </div>
+      <h1>{SITE.name}</h1>
+      <p class="hero-lead">
+        Bringing software and AI innovation into the physical world &mdash; robots,
+        vehicles, industrial systems, and what comes next &mdash; as{' '}
+        <strong>Vice President, Software, for the Physical AI Business Unit at Arm</strong>.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={SITE.links.linkedinTransitionPost}>
+          Latest role update &rarr;
+        </a>
+        <a class="btn btn-secondary" href={SITE.links.linkedin}>LinkedIn</a>
+        <a class="btn btn-secondary" href="/blog.html">Writing archive</a>
+      </div>
+    </div>
+
+    <figure class="portrait-frame">
+      <img
+        src={SITE.portrait}
+        alt={SITE.portraitAlt}
+        width="576"
+        height="384"
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
+  </section>
+
+  <!-- Now -->
+  <section class="section" aria-labelledby="now-heading">
+    <div class="section-header">
+      <h2 class="section-title" id="now-heading">Now</h2>
+    </div>
+    <div class="now-grid">
+      {
+        NOW_ITEMS.map((item) => (
+          <div class="now-card">
+            <h3 class="now-label">{item.label}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Featured Talks, Press & Writing -->
+  <section class="section" aria-labelledby="featured-heading">
+    <div class="section-header">
+      <h2 class="section-title" id="featured-heading">Selected Talks &amp; Highlights</h2>
+      <a class="section-link" href={SITE.links.linkedin}>More on LinkedIn &rarr;</a>
+    </div>
+    <div class="featured-grid">
+      {
+        FEATURED.map((item) => (
+          <a class="featured-card" href={item.url}>
+            <div class="card-meta">
+              <span class="pill">{item.kind}</span>
+              <span>{item.year}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+            <div class="card-venue">{item.venue} &nearr;</div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Career Arc -->
+  <section class="section" aria-labelledby="career-heading">
+    <div class="section-header">
+      <h2 class="section-title" id="career-heading">Experience</h2>
+    </div>
+    <div class="timeline">
+      {
+        CAREER.map((role) => (
+          <article class="role">
+            <div class:list={['role-period', { 'is-current': role.current }]}>
+              {role.period}
+            </div>
+            <div class="role-body">
+              <h3>{role.role}</h3>
+              <p class="role-company">
+                <a href={role.companyUrl}>{role.company}</a>
+              </p>
+              <p class="role-summary">{role.summary}</p>
+              {role.highlights && (
+                <div class="tag-row">
+                  {role.highlights.map((tag) => (
+                    <span class="pill">{tag}</span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Writing Archive Preview -->
+  <section class="section" aria-labelledby="writing-heading">
+    <div class="section-header">
+      <h2 class="section-title" id="writing-heading">From the Writing Archive</h2>
+      <a class="section-link" href="/blog.html">All {posts.length} posts &rarr;</a>
+    </div>
+    <ul class="post-list">
+      {
+        recentPosts.map((post) => (
+          <li>
+            <time class="post-date" datetime={post.data.pubDate.toISOString()}>
+              {formatDate(post.data.pubDate)}
+            </time>
+            <a class="post-link" href={postHref(post)}>
+              {post.data.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Background & Speaker Bios -->
+  <section class="section" aria-labelledby="about-heading">
+    <div class="section-header">
+      <h2 class="section-title" id="about-heading">Background &amp; Service</h2>
+    </div>
+    <div class="prose-compact">
+      <p>
+        {EDUCATION.degree}, <a href={EDUCATION.schoolUrl}>{EDUCATION.school}</a>, advised
+        by <a href={EDUCATION.advisorUrl}>{EDUCATION.advisor}</a>. {EDUCATION.summary}
+      </p>
+      <p>{EDUCATION.service}</p>
+      <p>
+        Married with a son. Outside of software, my hobby is{' '}
+        <a href={SITE.links.powerlifting}>powerlifting</a>.
+      </p>
+    </div>
+
+    <details class="bio-details">
+      <summary>Short bios for conference &amp; event organizers</summary>
+      <div class="bio-block">
+        <h4>One-sentence bio</h4>
+        <p>{SHORT_BIOS.oneSentence}</p>
+      </div>
+      <div class="bio-block">
+        <h4>One-paragraph bio</h4>
+        <p>{SHORT_BIOS.oneParagraph}</p>
+      </div>
+    </details>
+  </section>
+</BaseLayout>

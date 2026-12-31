@@ -1,8 +1,11 @@
 ---
-layout: post
-title:  "Adventures in running an incubation project"
-date:   2014-12-10 17:00:00
-categories: servo nautilus microsoft
+title: Adventures in running an incubation project
+pubDate: '2014-12-10'
+categories:
+- servo
+- nautilus
+- microsoft
+legacySlug: servo/nautilus/microsoft/2014/12/10/incubation-projects
 ---
 
 I'm currently managing [Servo](https://github.com/servo/servo), which is looking to make widespread changes to Firefox's engine, Gecko, which is around 8 million lines of code. That might seem like a lot, but I've been to this party before - in 2003 I co-founded and later managed the engineering organization of Nautilus, which was a team inside of Microsoft's Developer Division (DevDiv) looking to make changes similar in scope to Visual Studio's 120 million lines of code. Some parts of that effort ended relatively well - a new text editor, which also shipped in Expression Interactive Designer (nee Sparkle); extensibility code that went on to be the Microsoft Extensibility Framework; new debugger feature prototypes, most of which have now shipped; the process experiments we ran (especially related to tradeoffs in code coverage) had met widespread internal adoption by the time I left. Many others did not - the faster metadata reader/writer, written in managed code, never made it out of the Common Compiler Infrastructure codebase; our efforts to do better cross-language data modeling integration never bore fruit; most disappointingly, we had a full web-based IDE with syntax highlighting, build, etc. using AJAX and no plugins in 2003 - a year before GMail was released! - that never saw light of day.

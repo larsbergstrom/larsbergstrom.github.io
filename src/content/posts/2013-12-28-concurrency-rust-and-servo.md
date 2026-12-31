@@ -1,8 +1,11 @@
 ---
-layout: post
-title:  "Concurrency Models, Rust, and Servo"
-date:   2013-12-21 11:42:40
-categories: concurrency rust servo
+title: Concurrency Models, Rust, and Servo
+pubDate: '2013-12-21'
+categories:
+- concurrency
+- rust
+- servo
+legacySlug: concurrency/rust/servo/2013/12/21/concurrency-rust-and-servo
 ---
 
 This post explores the space of implementation choices in concurrency models for channel-based concurrent programming languages. It also discusses Rust's current choices in that space and their fit with the Servo parallel web browser. This post was prompted by the back-and-forth discussions on the [rust-dev mailing list](https://mail.mozilla.org/pipermail/rust-dev/ ).
