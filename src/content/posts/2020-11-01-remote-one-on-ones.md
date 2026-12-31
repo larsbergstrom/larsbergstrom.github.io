@@ -1,8 +1,9 @@
 ---
-layout: post
-title:  "Great remote 1:1s"
-date:   2020-11-01 12:00:00
-categories: management 
+title: Great remote 1:1s
+pubDate: '2020-11-01'
+categories:
+- management
+legacySlug: management/2020/11/01/remote-one-on-ones
 ---
 
 Having spent the last month in interviews with executives and senior managers, I’ve heard one thing over and over: doing 1:1s remote is hard. Sure, a choppy conversation about specific work is tolerable. But managers are struggling to connect: to build trust and really understand how people are doing.

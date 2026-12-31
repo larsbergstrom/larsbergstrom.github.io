@@ -1,8 +1,10 @@
 ---
-layout: post
-title:  "Distributed teams and time zones"
-date:   2015-02-05 12:00:00
-categories: servo distributed
+title: Distributed teams and time zones
+pubDate: '2015-02-05'
+categories:
+- servo
+- distributed
+legacySlug: servo/distributed/2015/02/05/distributed-timezones
 ---
 
 I've only been at Mozilla for a little bit over a year now, but I can definitely talk about the hardest part for me of managing a team ([Servo](https://github.com/servo/servo)) that is primarily distributed but whose members work closely together on nearly everything: timezones.
